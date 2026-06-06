@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('tratamientos', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('nombre');
+            $table->text('descripcion');
+
+            $table->foreignId('diagnostico_id')
+                ->constrained('diagnosticos')
+                ->cascadeOnDelete();
+
+            $table->foreignId('medico_id')
+                ->constrained('medicos')
+                ->cascadeOnDelete();
+
+            $table->string('duracion');
+
+            $table->enum('estado', [
+                'Activo',
+                'Finalizado',
+                'Suspendido'
+            ])->default('Activo');
+
+            $table->string('frecuencia_administracion');
+
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('tratamientos');
+    }
+};
